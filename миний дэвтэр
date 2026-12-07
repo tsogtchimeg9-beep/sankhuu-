@@ -1,0 +1,36 @@
+# MY 369 PWA — эхлүүлэх заавар
+
+## 1. Supabase backend үүсгэх
+1. https://supabase.com дээр үнэгүй project үүсгэнэ.
+2. Project Settings → API хэсгээс Project URL болон anon/public key-г хуулна.
+3. `config.js` доторх `SUPABASE_URL`, `SUPABASE_ANON_KEY` утгуудыг солино. **service_role key ашиглаж болохгүй.**
+4. Supabase → SQL Editor хэсэгт `supabase_schema.sql` файлын бүх SQL-г ажиллуулна.
+5. Authentication → URL Configuration хэсэгт таны байршуулсан домэйн болон localhost redirect URL-ийг нэмнэ.
+6. Authentication → Providers → Email идэвхтэй эсэхийг шалгана.
+
+## 2. HTTPS hosting
+Энэ хавтасны файлуудыг Netlify, Vercel эсвэл Cloudflare Pages-д байршуулна. HTTPS зайлшгүй шаардлагатай.
+- Netlify: хавтсыг deploy хийнэ (эсвэл GitHub repo холбоно).
+- Vercel: GitHub repo import хийнэ.
+- Байршуулсны дараа Supabase Auth URL Configuration-д live URL-ээ нэмнэ.
+
+## 3. iPhone-д суулгах
+1. iPhone дээр Safari-аар аппын HTTPS хаягийг нээнэ.
+2. Share → Add to Home Screen → Add.
+3. Аппын дүрсээс нээж бүртгүүлнэ.
+
+## 4. Сануулгын хязгаарлалт
+Одоогийн MVP нь Notification API ашиглан апп ажиллаж байх үед цагийг шалгана. iOS дээр апп бүрэн хаалттай үед яг цагтаа сануулахыг баталгаажуулахгүй. Найдвартай background push-д Web Push subscription + server-side scheduler (жишээ нь Supabase Edge Function + cron) нэмж хөгжүүлэх шаардлагатай.
+
+## 5. Одоогийн MVP функцууд
+- Email/password signup and login via Supabase Auth
+- 99 хоногийн тэмдэглэл, өдөр тутмын 3/6/9 checklist
+- Journal upsert, user-specific RLS
+- Орлого/зарлага/хуримтлалын бүртгэл
+- Борлуулалт, өртөг, тооцоолсон ашиг
+- Монгол/Англи хэлний сонголтын суурь
+- Home Screen PWA install + offline app shell cache
+- Локал notification permission/reminder setting
+
+## Анхаарах зүйл
+Энэ бол эхний MVP. Олон хэрэглэгчийн бодит өгөгдөл Supabase-д хадгалагдана. Live болгохын өмнө test account-уудаар RLS isolation шалгаж, privacy policy/terms, email verification, password reset, backup, analytics, push notification серверийг нэмж хэрэгжүүлнэ. Санхүүгийн өгөгдөл оруулахын өмнө нууцлалын бодлогоо бэлдээрэй.
